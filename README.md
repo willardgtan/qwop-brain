@@ -2,7 +2,9 @@
 
 **A neural network that runs QWOP's 100 metres in 38.57 seconds, by itself.** Thirty times a second, it looks at the runner and picks which keys to press, until the finish. Nothing is planned ahead, and the game is Bennett Foddy's original, unchanged.
 
-[![Watch the brain run](video/qwop-brain-38.57.png)](video/qwop-brain-38.57.mp4)
+
+https://github.com/user-attachments/assets/3bd88023-ab3e-4e42-9803-d13aecb431c0
+
 
 *Click the picture to watch the run.*
 
