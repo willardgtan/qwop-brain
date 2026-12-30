@@ -1,0 +1,18 @@
+{
+  "name": "qwop-brain",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN README.md",
+  "description": "A neural network that plays QWOP by reacting live, trained on from Wesley Liao's agent",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node src/setup.mjs && playwright-core install chromium",
+    "check": "node src/check.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

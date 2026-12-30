@@ -1,0 +1,7 @@
+node_modules/
+QWOP-RL/
+game/
+runs/
+stop
+*.log
+__pycache__/
