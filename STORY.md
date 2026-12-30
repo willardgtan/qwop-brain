@@ -1,4 +1,4 @@
-# From 47.70 to 39.13 seconds: what was done differently
+# From 47.70 to 38.57 seconds: what was done differently
 
 This is the account of how [Wesley Liao's agent](https://github.com/Wesleyliao/QWOP-RL) was trained on, all on December 29, 2026. Things that were measured are stated as facts. Guesses are marked as guesses and collected [at the end](#what-is-measured-and-what-is-a-guess).
 
@@ -12,7 +12,7 @@ Wesley's agent already knew how to run without falling, which is the hard part. 
 
 After that, the brain was also given a view of the hurdle and the finish line, which it never had before.
 
-Copying our faster planned races, which sounds like the obvious shortcut, didn't work. See [What didn't work](#what-didnt-work).
+The last step was a search over small random changes to the brain. Copying our faster planned races, which sounds like the obvious shortcut, didn't make the brain a better runner. See [What didn't work](#what-didnt-work).
 
 ## What stayed the same
 
@@ -52,7 +52,8 @@ All brains below were measured the same way, with `npm run check`:
 | 5 | Chooses keys every 2 updates | 39.90 / 39.90 | 60 | 42.87 |
 | 6 | Chooses keys every update | 39.67 / 39.67 | 60 | 41.23 |
 | 7 | Sees the hurdle and finish line, trained with a bug | 39.40 / 39.40 | 60 | 41.53 |
-| 7 | The same, trained without the bug | **39.13 / 39.13** | 60 | 41.37 |
+| 7 | The same, trained without the bug | 39.13 / 39.13 | 60 | 41.37 |
+| 8 | Small random changes, kept only if faster | **38.57 / 38.57** | 58 | 41.67 |
 
 In every case, the race was replayed through the game's own update function and gave the same time.
 
@@ -92,6 +93,16 @@ On another computer, the same step produced a brain that ran 39.47 s with the bu
 
 With the bug fixed, that computer started again from a 39.77 s generation 6 brain. About 8 minutes later it had one that ran **39.13 s** from both starts. This is the running average of the brain over recent rounds, not the newest version.
 
+### Generation 8: small random changes
+
+More PPO practice from the 39.13 s brain only made it slower, on every computer and with several settings. So the next step used no lessons at all:
+
+1. Add a tiny random change to the brain's weights.
+2. Run the clean race from both starts.
+3. Keep the change only if the slower of the two gets faster, confirmed on a freshly loaded page.
+
+This took the brain from 39.13 to 38.57 s within minutes. **It makes the brain better at these two exact races, not at running in general:** its middle time with key slips didn't improve (41.37 before, 41.67 after).
+
 ## 10 m splits
 
 Seconds for each 10 m, from one start:
@@ -106,7 +117,9 @@ Seconds for each 10 m, from one start:
 | Gen 7 | 6.77 | 3.83 | 3.43 | 3.40 | 3.67 | 4.03 | 3.60 | 3.47 | 3.53 | 3.40 | 39.13 |
 | Planned race, for comparison | 6.57 | 3.77 | 3.47 | 3.43 | 3.40 | 3.40 | 3.37 | 3.30 | 3.33 | 3.07 | 37.10 |
 
-Compared with Wesley's agent, the newest brain gains in every section: 0.93 s in the first 10 m and 0.63 to 1.00 s in each one after that. Compared with the planned race, it's level from 20 to 40 m and loses the most at the hurdle (0.63 s) and the finish (0.33 s).
+Generation 8 runs 6.77 3.83 3.43 3.37 3.50 3.73 3.50 3.47 3.50 3.47, for 38.57 s.
+
+Compared with Wesley's agent, the 39.13 s brain gains in every section: 0.93 s in the first 10 m and 0.63 to 1.00 s in each one after that. Compared with the planned race, it's level from 20 to 40 m and loses the most at the hurdle (0.63 s) and the finish (0.33 s).
 
 ## What didn't work
 
@@ -114,7 +127,7 @@ Compared with Wesley's agent, the newest brain gains in every section: 0.93 s in
 |---|---|
 | Copying a "teacher" that looks ahead before each move | Every brain fell more or ran slower, in five tries on several computers |
 | Training only on recovering in the middle of a race | Quicker over short stretches, but it often fell. Best clean run 50.33 s |
-| Copying the planned races while practicing | Much slower within minutes: 50.35 against 41.56 in our slip score (lower is better) |
+| Copying several planned races while practicing | Much slower within minutes: 50.35 against 41.56 in our slip score (lower is better) |
 | Extra practice on the second half of the brain's own races | More falls |
 | Bigger learning steps, or more randomness | No gain in short tests |
 | More practice games than the processor could handle | Slower learning. The best number of games was below the number of processor threads |

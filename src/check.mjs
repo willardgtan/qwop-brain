@@ -1,11 +1,11 @@
 // Runs brains alone from both normal starts, replays each race through the game's own update function,
 // and prints 10 m splits and 60 races with random key slips.
-// Usage: npm run check -- brains/gen7-39.40.json [more brains]
+// Usage: npm run check -- brains/natural-38.57.json [more brains]
 import { openGame, read } from './browser.mjs';
 
 const files = process.argv.slice(2);
 if (!files.length) {
-  console.log('Usage: npm run check -- brains/gen7-39.40.json');
+  console.log('Usage: npm run check -- brains/natural-38.57.json');
   process.exit(1);
 }
 
