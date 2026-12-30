@@ -103,6 +103,21 @@ More PPO practice from the 39.13 s brain only made it slower, on every computer 
 
 This took the brain from 39.13 to 38.57 s within minutes. **It makes the brain better at these two exact races, not at running in general:** its middle time with key slips didn't improve (41.37 before, 41.67 after).
 
+### Where it stopped
+
+On December 29, 2026, more searching from the 38.57 s brain gave `natural-38.43.json`. It runs 38.43 s from both starts and finished 60 of 60 races with key slips, with a middle time of 41.60 s. Three computers reached 38.43 s with different brains. The video and the live version show the 38.57 s brain.
+
+To carry on from there:
+
+```bash
+HOLD=1 W=4 SEC=6 SEED=1 node train/nudge.mjs natural-38.43 mine 60
+HOLD=1 W=8 SEED=1 node train/nudge2.mjs natural-38.43 mine 60
+```
+
+`nudge.mjs` keeps only faster brains. `nudge2.mjs` also accepts a slightly slower one now and then, to get out of dead ends. `W` is the number of games at once, and the last number is minutes. New bests are saved in `brains/`.
+
+This search tunes the clean run and doesn't make the brain a better runner in general. Better running, measured by the time with key slips, is still open: PPO practice stopped helping at about 41.3 s.
+
 ## 10 m splits
 
 Seconds for each 10 m, from one start:

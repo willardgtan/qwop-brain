@@ -6,8 +6,6 @@
 https://github.com/user-attachments/assets/3bd88023-ab3e-4e42-9803-d13aecb431c0
 
 
-*Click the picture to watch the run.*
-
 It started as [Wesley Liao's agent](https://github.com/Wesleyliao/QWOP-RL), which runs 47.70 s in the same test. By Chuck Tanner, with code written by Claude (Anthropic's AI).
 
 | | Clean run alone | With random key slips: finished | Middle time |
