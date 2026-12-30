@@ -1,4 +1,4 @@
-# From 47.70 to 39.40 seconds: what was done differently
+# From 47.70 to 39.13 seconds: what was done differently
 
 This is the account of how [Wesley Liao's agent](https://github.com/Wesleyliao/QWOP-RL) was trained on, all on December 29, 2026. Things that were measured are stated as facts. Guesses are marked as guesses and collected [at the end](#what-is-measured-and-what-is-a-guess).
 
@@ -51,7 +51,8 @@ All brains below were measured the same way, with `npm run check`:
 | 4 | PPO practice, later | 42.13 / 42.53 | 57 | 44.20 |
 | 5 | Chooses keys every 2 updates | 39.90 / 39.90 | 60 | 42.87 |
 | 6 | Chooses keys every update | 39.67 / 39.67 | 60 | 41.23 |
-| 7 | Sees the hurdle and finish line | **39.40 / 39.40** | 60 | 41.53 |
+| 7 | Sees the hurdle and finish line, trained with a bug | 39.40 / 39.40 | 60 | 41.53 |
+| 7 | The same, trained without the bug | **39.13 / 39.13** | 60 | 41.37 |
 
 In every case, the race was replayed through the game's own update function and gave the same time.
 
@@ -87,7 +88,9 @@ Six inputs were added: the distance to the hurdle and to the finish line (each a
 
 There was a bug in this step. The game builds a new hurdle for each race, but our code kept looking at the first one. From the second race on, the brain saw the hurdle where the first race had left it. The 39.40 s brain was trained with that bug and checked after it was fixed. With the bug it ran 39.40 s once and 41.13 s after that; with the fix it's 39.40 s every time.
 
-So it isn't settled yet how much the new inputs help. On another computer, the same step produced a brain that ran 39.47 s with the bug, but 40.93 s once it was fixed. New practice without the bug started the same evening.
+On another computer, the same step produced a brain that ran 39.47 s with the bug, but 40.93 s once it was fixed. None of the brains from that run beat the one it had started from.
+
+With the bug fixed, that computer started again from a 39.77 s generation 6 brain. About 8 minutes later it had one that ran **39.13 s** from both starts. This is the running average of the brain over recent rounds, not the newest version.
 
 ## 10 m splits
 
@@ -99,10 +102,11 @@ Seconds for each 10 m, from one start:
 | Gen 4 | 7.10 | 4.00 | 3.87 | 3.93 | 3.73 | 4.43 | 4.03 | 3.67 | 3.80 | 3.57 | 42.13 |
 | Gen 5 | 6.80 | 3.90 | 3.53 | 3.50 | 3.57 | 3.87 | 3.73 | 3.93 | 3.63 | 3.43 | 39.90 |
 | Gen 6 | 6.77 | 3.83 | 3.80 | 3.57 | 3.57 | 3.87 | 3.73 | 3.53 | 3.50 | 3.50 | 39.67 |
-| Gen 7 | 6.77 | 3.87 | 3.57 | 3.50 | 3.57 | 3.87 | 3.67 | 3.43 | 3.47 | 3.70 | 39.40 |
+| Gen 7, with the bug | 6.77 | 3.87 | 3.57 | 3.50 | 3.57 | 3.87 | 3.67 | 3.43 | 3.47 | 3.70 | 39.40 |
+| Gen 7 | 6.77 | 3.83 | 3.43 | 3.40 | 3.67 | 4.03 | 3.60 | 3.47 | 3.53 | 3.40 | 39.13 |
 | Planned race, for comparison | 6.57 | 3.77 | 3.47 | 3.43 | 3.40 | 3.40 | 3.37 | 3.30 | 3.33 | 3.07 | 37.10 |
 
-Compared with Wesley's agent, the newest brain gains in every section: 0.93 s in the first 10 m and 0.66 to 1.04 s in each one after that. Compared with the planned race, it loses the most at the finish (0.63 s) and the hurdle (0.47 s).
+Compared with Wesley's agent, the newest brain gains in every section: 0.93 s in the first 10 m and 0.63 to 1.00 s in each one after that. Compared with the planned race, it's level from 20 to 40 m and loses the most at the hurdle (0.63 s) and the finish (0.33 s).
 
 ## What didn't work
 
@@ -183,4 +187,4 @@ The running average is tested next to the newest brain at every check, and eithe
 - Exact timing in practice helped, compared with real-time practice in a browser. We didn't retrain in real time to compare.
 - The rest of the gap to the planned race is half the hurdle and half holding top speed. The handover test points that way.
 
-**Good to know:** clean times jump around. A tiny change in the brain can move its clean run by a second or more either way, so one fast clean run is partly luck. The time with key slips is the steadier measure. It improved from 50.73 to 41.53 s, and generation 6 is slightly ahead of 7 on it.
+**Good to know:** clean times jump around. A tiny change in the brain can move its clean run by a second or more either way, so one fast clean run is partly luck. The time with key slips is the steadier measure. It improved from 50.73 to 41.37 s, but generations 6 and 7 are about level on it (41.23 and 41.37 s). So the gain from 39.67 to 39.13 s may be partly luck.

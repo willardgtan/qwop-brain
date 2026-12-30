@@ -1,15 +1,15 @@
 # qwop-brain
 
-**A neural network that runs QWOP's 100 metres in 39.40 seconds, by itself.** It looks at the runner, picks keys, and does that 30 times a second until the finish. Nothing is planned ahead, and the game is Bennett Foddy's original, unchanged.
+**A neural network that runs QWOP's 100 metres in 39.13 seconds, by itself.** It looks at the runner, picks keys, and does that 30 times a second until the finish. Nothing is planned ahead, and the game is Bennett Foddy's original, unchanged.
 
 It started as [Wesley Liao's agent](https://github.com/Wesleyliao/QWOP-RL), which runs 47.70 s in the same test. By Chuck Tanner, with code written by Claude (Anthropic's AI).
 
 | | Clean run alone | Finishes with random key slips |
 |---|---|---|
 | Wesley Liao's agent, the starting point | 47.70 s | 55 of 60 |
-| This brain, December 29, 2026 | **39.40 s** | 60 of 60 |
+| This brain, December 29, 2026 | **39.13 s** | 60 of 60 |
 
-**[How it got from 47.70 to 39.40](STORY.md)**: every step, what failed, the settings and the split times.
+**[How it got from 47.70 to 39.13](STORY.md)**: every step, what failed, the settings and the split times.
 
 ## What this is, and what it isn't
 
@@ -26,18 +26,18 @@ You need [Node](https://nodejs.org) 20 or newer, and git.
 ```bash
 npm install
 npm run setup                               # gets the game page from Wesley's repo, and a browser to run it in
-npm run check -- brains/gen7-39.40.json
+npm run check -- brains/gen7-39.13.json
 ```
 
 This is what it prints:
 
 ```
-brains/gen7-39.40.json (chooses keys every 1 update)
-  start 1: 39.40 s, official replays 4 of 4, game clock 39.40 s
-    10 m splits: 6.77 3.87 3.57 3.50 3.57 3.87 3.67 3.43 3.47 3.70
-  start 2: 39.40 s, official replays 4 of 4, game clock 39.40 s
-    10 m splits: 6.77 3.87 3.57 3.50 3.57 3.87 3.67 3.43 3.47 3.70
-  with 1 to 4 random key slips: finished 60 of 60, middle 41.53 s
+brains/gen7-39.13.json (chooses keys every 1 update)
+  start 1: 39.13 s, official replays 4 of 4, game clock 39.13 s
+    10 m splits: 6.77 3.83 3.43 3.40 3.67 4.03 3.60 3.47 3.53 3.40
+  start 2: 39.13 s, official replays 4 of 4, game clock 39.13 s
+    10 m splits: 6.77 3.83 3.43 3.40 3.67 4.03 3.60 3.47 3.53 3.40
+  with 1 to 4 random key slips: finished 60 of 60, middle 41.37 s
 ```
 
 After a reset, the game starts from one of two very slightly different states, in turn. A brain's time only counts here if it finishes from both. A replay can fall when it's run from the other start, so 2 of 4 replays is normal for some brains.
@@ -50,7 +50,7 @@ You also need Python with PyTorch and NumPy.
 
 ```bash
 SEE=1 W=6 T=10000 TH=4 EV=8 NE=20 WARM=10 ENT=0 LR=5e-5 KLT=.01 GAM=.9983 \
-  python train/ppo.py gen7-39.40 myrun 60
+  python train/ppo.py gen7-39.13 myrun 60
 ```
 
 This practices for 60 minutes with 6 games at once. Brains are saved in `runs/myrun/`: `pair.json` has the fastest slower start, and `best.json` does best with key slips. Running the same command again carries on from where it stopped, and creating a file called `stop` ends it at the next check. [STORY.md](STORY.md#settings) explains the settings.
