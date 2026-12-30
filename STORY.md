@@ -87,6 +87,8 @@ Six inputs were added: the distance to the hurdle and to the finish line (each a
 
 There was a bug in this step. The game builds a new hurdle for each race, but our code kept looking at the first one. From the second race on, the brain saw the hurdle where the first race had left it. The 39.40 s brain was trained with that bug and checked after it was fixed. With the bug it ran 39.40 s once and 41.13 s after that; with the fix it's 39.40 s every time.
 
+So it isn't settled yet how much the new inputs help. On another computer, the same step produced a brain that ran 39.47 s with the bug, but 40.93 s once it was fixed. New practice without the bug started the same evening.
+
 ## 10 m splits
 
 Seconds for each 10 m, from one start:
